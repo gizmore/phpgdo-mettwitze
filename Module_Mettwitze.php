@@ -78,11 +78,6 @@ final class Module_Mettwitze extends GDO_Module
 		$bar->addField(GDT_Link::make('link_witze_all')->href(href('Mettwitze', 'ListWitze', '&o[order_by]=mw_created&o[order_dir]=ASC')));
 	}
 
-	public function onIncludeScripts(): void
-	{
-		$this->addJS('js/mettwitze.js');
-	}
-
 	public function cfgGuestJokes(): string { return $this->getConfigVar('allow_guest_jokes'); }
 
 	public function cfgGuestVotes(): string { return $this->getConfigVar('allow_guest_votes'); }

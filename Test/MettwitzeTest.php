@@ -83,6 +83,9 @@ final class MettwitzeTest extends TestCase
 		$html = $r->renderWebsite();
 		assertStringContainsString('Mettwitz 2', $html);
 		assertStringContainsString('Frage 2', $html);
+		assertStringContainsString('<details class="mettwitz-reveal">', $html);
+		assertStringContainsString('<details class="mettwitz-votes">', $html);
+		self::assertStringNotContainsString('showDialogId(', $html);
 		assertStringContainsString(' rel="next"', $html);
 
 		$m = ListWitze::make();
