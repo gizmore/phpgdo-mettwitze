@@ -7,6 +7,7 @@ use GDO\Mettwitze\GDO_MettwitzComments;
 use GDO\Mettwitze\Method\AddComment;
 use GDO\Mettwitze\Method\CRUD;
 use GDO\Mettwitze\Method\ListWitze;
+use GDO\Mettwitze\Method\Random;
 use GDO\Table\Module_Table;
 use GDO\Tests\GDT_MethodTest;
 use GDO\Tests\TestCase;
@@ -84,7 +85,8 @@ final class MettwitzeTest extends TestCase
 		assertStringContainsString('Mettwitz 2', $html);
 		assertStringContainsString('Frage 2', $html);
 		assertStringContainsString('<details class="mettwitz-reveal">', $html);
-		assertStringContainsString('<details class="mettwitz-votes">', $html);
+		assertStringContainsString('<div class="mettwitz-votes ', $html);
+		self::assertStringNotContainsString('<details class="mettwitz-votes', $html);
 		self::assertStringNotContainsString('showDialogId(', $html);
 		assertStringContainsString(' rel="next"', $html);
 
@@ -112,6 +114,15 @@ final class MettwitzeTest extends TestCase
 		assertTrue(!str_contains($html, 'Frage 1'), 'Search does not find question 1.');
 		assertTrue(!str_contains($html, 'Frage 2'), 'Search does not find question 2.');
 		assertTrue(str_contains($html, 'Frage 3'), 'Search does find question 3.');
+	}
+
+	public function testRandomTitleAndVoting(): void
+	{
+		$html = GDT_MethodTest::make()->method(Random::make())->execute()->renderWebsite();
+		self::assertStringNotContainsString('__list_mettwitze_random', $html);
+		assertStringContainsString('<div class="mettwitz-votes ', $html);
+		self::assertStringNotContainsString('<details class="mettwitz-votes', $html);
+		assertStringContainsString('vote-count', $html);
 	}
 
 }

@@ -24,11 +24,6 @@ final class Random extends MethodQueryList
 
 	public function isOrdered(): bool { return false; }
 
-// 	protected function setupTitle(GDT_Table $list)
-// 	{
-// 		$list->title(t('list_random', [$this->gdoParameter('ipp')->ipp]));
-// 	}
-
 	public function gdoParameters(): array
 	{
 		return [

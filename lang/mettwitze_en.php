@@ -52,7 +52,8 @@ Answer: %s
 Kind Regards
 The %s Team
 ',
-	'list_random' => '%s random Mettwitz(e)',
+	'list_mettwitze_random' => 'Random Mettwitz',
+	'menu' => 'Menu',
 	'link_more_random_mett' => 'More Mettwitze',
 
 	'list_mettwitze_listwitze' => '%s Mettwitz(e)',

@@ -29,13 +29,10 @@ $hrefComments = href('Mettwitze', 'ListComments', "&id={$id}");
 			<?=GDT_EditButton::make()->noFollow()->gdo($gdo)->renderCell();?>
 		<?php
 		endif; ?>
-        <details class="mettwitz-votes">
-            <summary style="cursor: pointer;"><?=t('votes')?></summary>
-            <div class="d-flex flex-wrap align-items-center gap-2 mt-1">
-                <?=$gdo->getVoteRatingColumn()->renderHTML()?>
-                <?=$gdo->getVoteCountColumn()->renderHTML()?>
-                <?=GDT_VoteSelection::make()->gdo($gdo)->renderHTML()?>
-            </div>
-        </details>
+        <div class="mettwitz-votes d-flex flex-wrap align-items-center gap-2 mt-1">
+            <?=$gdo->getVoteRatingColumn()->renderHTML()?>
+            <?=$gdo->getVoteCountColumn()->renderHTML()?>
+            <?=GDT_VoteSelection::make()->gdo($gdo)->renderHTML()?>
+        </div>
     </div>
 </div>

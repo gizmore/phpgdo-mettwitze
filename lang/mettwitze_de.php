@@ -52,7 +52,8 @@ Antwort: %s
 Viele Grüße
 Das %s Team
 ',
-	'list_random' => '%s zufällige(r) Mettwitz(e)',
+	'list_mettwitze_random' => 'Zufälliger Mettwitz',
+	'menu' => 'Menü',
 	'link_more_random_mett' => 'Mehr Mettwitze',
 
 	'list_mettwitze_listwitze' => '%s Mettwitz(e)',
